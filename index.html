@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My To-Do List</title>
+  <style>
+    body { font-family: Arial; max-width: 400px; margin: 40px auto; padding: 0 16px; }
+    li { cursor: pointer; padding: 6px 0; }
+    .done { text-decoration: line-through; color: gray; }
+    body { background: #eef6ff; } button { background: #2563eb; color: white; }
+  </style>
+</head>
+<body>
+  <h1>My To-Do List</h1>
+  <input id="task" placeholder="Write a task">
+  <button onclick="addTask()">Add</button>
+  <ul id="list"></ul>
+
+  <script>
+    function addTask() {
+      const input = document.getElementById("task");
+      if (input.value.trim() === "") return;
+
+      const item = document.createElement("li");
+      item.textContent = input.value;
+      item.onclick = () => item.classList.toggle("done");
+
+      document.getElementById("list").appendChild(item);
+      input.value = "";
+    }
+  </script>
+</body>
+</html>
